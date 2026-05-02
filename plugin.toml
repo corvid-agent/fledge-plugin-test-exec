@@ -1,0 +1,22 @@
+[plugin]
+name = "test-exec"
+version = "0.1.0"
+description = "Tests the exec capability — verifies WASM plugins can run host commands when granted exec=true"
+author = "CorvidLabs"
+protocol = "fledge-v1"
+runtime = "wasm"
+
+[[commands]]
+name = "test-exec"
+description = "Run exec capability tests"
+binary = "target/wasm32-wasip1/release/test-exec.wasm"
+
+[hooks]
+build = "cargo build --target wasm32-wasip1 --release"
+
+[capabilities]
+exec = true
+store = false
+metadata = false
+filesystem = "none"
+network = false
