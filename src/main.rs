@@ -35,7 +35,10 @@ fn json_escape(s: &str) -> String {
 }
 
 fn output(text: &str) {
-    fledge_send(&format!(r#"{{"type":"output","text":"{}"}}"#, json_escape(text)));
+    fledge_send(&format!(
+        r#"{{"type":"output","text":"{}"}}"#,
+        json_escape(text)
+    ));
 }
 
 fn pass(msg: &str) {
@@ -54,14 +57,7 @@ fn header(title: &str) {
 
 fn fledge_exec(command: &str) -> String {
     let req = format!(r#"{{"command":"{}"}}"#, json_escape(command));
-    let _resp_len = unsafe { exec(req.as_ptr() as *const u8, req.len() as i32) };
-    let resp = fledge_recv();
-    String::from_utf8_lossy(&resp).to_string()
-}
-
-fn fledge_exec_with_cwd(command: &str, cwd: &str) -> String {
-    let req = format!(r#"{{"command":"{}","cwd":"{}"}}"#, json_escape(command), json_escape(cwd));
-    let _resp_len = unsafe { exec(req.as_ptr() as *const u8, req.len() as i32) };
+    let _resp_len = unsafe { exec(req.as_ptr(), req.len() as i32) };
     let resp = fledge_recv();
     String::from_utf8_lossy(&resp).to_string()
 }
